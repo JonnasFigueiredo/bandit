@@ -386,6 +386,14 @@ class FunctionalTests(testtools.TestCase):
         }
         self.check_example("requests-missing-timeout.py", expect)
 
+    def test_decompression_bomb(self):
+        """Test for uncontrolled decompression of untrusted data."""
+        expect = {
+            "SEVERITY": {"UNDEFINED": 0, "LOW": 0, "MEDIUM": 7, "HIGH": 0},
+            "CONFIDENCE": {"UNDEFINED": 0, "LOW": 7, "MEDIUM": 0, "HIGH": 0},
+        }
+        self.check_example("decompression-bomb.py", expect)
+
     def test_skip(self):
         """Test `#nosec` and `#noqa` comments."""
         expect = {
